@@ -1,0 +1,152 @@
+name: Report a bug
+description: Something in Mendix CLI does not work as expected.
+type: Bug
+labels: ["bug"]
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Mendix CLI is in Public Beta, so your report helps a lot.
+
+        Before you continue:
+        - Search the [existing issues](https://github.com/mendix/mendix-cli/issues) and add a :+1: to the one that matches, instead of opening a new one.
+        - For questions and feedback, use the [Mendix Community Slack](https://mendixcommunity.slack.com/archives/C0CTA64201Z). For official support, create a ticket in the [Mendix Support portal](https://support.mendix.com/).
+        - Do not paste tokens, passwords, or data from your app. Remove them from any output first.
+
+        You are welcome to use AI to research and write your report. Please review it yourself, because a report that is not accurate is hard to act on.
+
+        If you are a coding agent preparing this report for a user, draft it from real command output, show it to the user, and let them decide whether to send it. Do not guess values, and leave a field empty when you do not know the answer.
+  - type: textarea
+    id: version
+    attributes:
+      label: Output of `mendix --version`
+      render: text
+      placeholder: |
+        Mendix CLI 0.9.0-beta (2026-12-16, 6d45dc98dcaf)
+
+        Supported versions to save                    : 11.12.9, 11.16.1, 11.17.1, 11.18.0
+        Oldest version that can be read and converted : 9.0.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and architecture
+      description: For example macOS 15 on arm64, Ubuntu 24.04 on x64, or Windows 11 on x64.
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How did you install Mendix CLI?
+      options:
+        - Install script
+        - Studio Pro installer
+        - Other
+  - type: dropdown
+    id: run-context
+    attributes:
+      label: How did you run it?
+      options:
+        - In a terminal
+        - In a script or CI pipeline
+        - Through an AI agent (MCP server)
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command that failed
+      description: Paste the exact command. If an AI agent was involved, leave this empty and fill in the agent section below.
+      render: shell
+      placeholder: mendix app check path/to/App.mpr -w
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: A step-by-step description of how to reproduce the problem.
+      placeholder: |
+        1. Run `mendix app create --target-version 11.17 --app-name Demo`
+        2. Run `mendix app check Demo -w`
+        3. See the error
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Current vs. expected behavior
+      description: What happened, and what did you expect to happen?
+      placeholder: Following the steps above, I expected A to happen, but I saw B instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Often
+        - Sometimes
+        - Only once
+  - type: textarea
+    id: output
+    attributes:
+      label: Output and exit code
+      description: Paste the full output of the command, and its exit code if you know it. Please paste text, not a screenshot.
+      render: text
+  - type: input
+    id: app-version
+    attributes:
+      label: Mendix version of your app
+      description: Only needed when the problem involves an app. `mendix legacy show-version <project>` shows it.
+  - type: input
+    id: last-working-version
+    attributes:
+      label: Last Mendix CLI version that worked
+      description: If you know it. `mendix update --version <version>` installs a specific release, which also helps to find where a problem started.
+  - type: markdown
+    attributes:
+      value: |
+        ### Only if an AI agent was involved
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent and model?
+      description: For example Claude Code with Claude Sonnet, or GitHub Copilot in agent mode.
+  - type: textarea
+    id: agent-request
+    attributes:
+      label: The request you gave the agent
+      description: Paste the prompt, and what the agent did with the Mendix CLI tools (`read`, `apply`).
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `mendix agents doctor`
+      render: text
+  - type: markdown
+    attributes:
+      value: |
+        ### Only for build, run or test problems
+  - type: textarea
+    id: toolchain
+    attributes:
+      label: Output of `mendix toolchain list`
+      description: It shows which build tools Mendix CLI uses for each Mendix version. Please also mention your Java version (`java -version`).
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that might help us investigate, such as logs or what you already tried.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: I removed secrets and confidential app data from what I pasted.
+          required: true
+        - label: I reviewed this report myself, also if an AI agent helped to write it.
+          required: true

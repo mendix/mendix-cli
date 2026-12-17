@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question or give feedback
+    url: https://mendixcommunity.slack.com/archives/C0CTA64201Z
+    about: Ask in the Mendix CLI channel of the Mendix Community Slack, also when you are unsure where to go. Join the workspace first if you aren't a member yet.
+  - name: Get official support from Mendix
+    url: https://support.mendix.com/
+    about: Create a ticket with Mendix Support.
+  - name: Report a documentation issue
+    url: https://github.com/mendix/docs/issues/new/choose
+    about: The documentation has its own issue tracker. Please report problems with the docs there.
