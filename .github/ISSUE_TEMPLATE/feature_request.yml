@@ -1,0 +1,66 @@
+name: Request a feature
+description: Suggest a new command, option, or improvement.
+type: Feature
+labels: ["enhancement"]
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your idea. Please search the [existing issues](https://github.com/mendix/mendix-cli/issues) first, and add a :+1: to a request that matches yours.
+
+        If you are not sure this is a feature request, ask in the [Mendix Community Slack](https://mendixcommunity.slack.com/archives/C0CTA64201Z) first.
+
+        You are welcome to use AI to help write your request. Please review it yourself. If you are a coding agent preparing this request for a user, draft it, show it to the user, and let them decide whether to send it.
+  - type: textarea
+    id: goals
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task or the problem, not only the solution you have in mind. A short list of goals works well.
+      placeholder: |
+        1. Get a list of all entities that have no access rule
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Mendix CLI to do?
+      description: If you can, show the command you would type and the output you would expect.
+      placeholder: |
+        mendix <group> <command> App.mpr
+    validations:
+      required: true
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: What should it not do?
+      description: Optional. A short list of what this request does not aim to address.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?
+      description: For example a workaround, or another tool such as Studio Pro or the `mx` command-line tool. Is there prior art in other tools?
+  - type: dropdown
+    id: run-context
+    attributes:
+      label: Where would you use it? (select all that apply)
+      multiple: true
+      options:
+        - In a terminal
+        - In a script or CI pipeline
+        - Through an AI agent (MCP server)
+  - type: textarea
+    id: agent-workflow
+    attributes:
+      label: Is this for an AI agent workflow?
+      description: Optional. Describe the request you would give the agent, and what you would expect it to do with Mendix CLI.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues.
+          required: true
+        - label: I reviewed this request myself, also if an AI agent helped to write it.
+          required: true
